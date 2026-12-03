@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Galeri PjBL Fiber Optik – TKJ SMK Negeri 4 Malang</title>
+  <meta name="description" content="Dokumentasi instalasi dan konfigurasi jaringan fiber optik di K4Mart dan Lab Bahasa Inggris SMK Negeri 4 Malang.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="latar" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="logo" href="#atas">GRF<i>Net</i> PjBL</a>
+    <nav><ul>
+      <li><a href="#jalur">Dua jalur</a></li>
+      <li><a href="#galeri">Galeri</a></li>
+      <li><a href="#review">Review client</a></li>
+      <li><a href="#hasil">Hasil ukur</a></li>
+      <li><a href="#tim">Tim</a></li>
+    </ul></nav>
+  </header>
+
+  <main id="atas">
+    <div class="hero">
+      <div class="serat" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <h1>Cahaya yang menyambung sekolah</h1>
+      <p>Dokumentasi instalasi dan konfigurasi jaringan fiber optik di K4Mart dan Lab Bahasa Inggris SMK Negeri 4 Malang, dikerjakan siswa TKJ.</p>
+      <div class="tombol">
+        <a class="btn utama" href="#galeri">Lihat galeri</a>
+        <a class="btn" href="#hasil">Hasil pengukuran</a>
+      </div>
+    </div>
+
+    <section id="jalur">
+      <h2>Dua jalur, dua cara menyambung</h2>
+      <p class="intro">Kondisi lapangan menentukan arsitekturnya: jalur pendek dari ODP memakai GPON, jalur 100 meter dari Ruang Server memakai media converter.</p>
+      <div class="jalur">
+        <article class="kartu">
+          <h3>K4Mart</h3>
+          <span class="nm">FTTH GPON</span>
+          <p>Kabel drop core 1-core dari ODP ke ONT C-DATA, disambung pigtail SC/UPC dengan fusion splicer. Akun PPPoE dibuat di MikroTik dan ONT didaftarkan di OLT.</p>
+          <dl>
+            <dt>Panjang kabel</dt><dd>±10 meter</dd>
+            <dt>Topologi</dt><dd>Star dari ODP</dd>
+            <dt>Perangkat</dt><dd>ONT C-DATA FD512XW-R460</dd>
+          </dl>
+        </article>
+        <article class="kartu lab">
+          <h3>Lab Bahasa Inggris</h3>
+          <span class="nm">Point-to-Point</span>
+          <p>Sepasang media converter menghubungkan Ruang Server ke lab lewat kabel drop core. Sisi lab memancarkan Wi-Fi 2,4 GHz dan 5 GHz dari FiberHome HG6245N.</p>
+          <dl>
+            <dt>Panjang kabel</dt><dd>±100 meter</dd>
+            <dt>Topologi</dt><dd>Point-to-point</dd>
+            <dt>Perangkat</dt><dd>Media converter + FiberHome HG6245N</dd>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <section id="galeri">
+      <h2>Galeri dokumentasi</h2>
+      <p class="intro">Dari survei jalur sampai uji kecepatan. Klik foto untuk memperbesar, gunakan tombol panah untuk berpindah.</p>
+      <div class="filter" id="filter" role="group" aria-label="Filter kategori"></div>
+      <div class="galeri" id="galeri-isi"></div>
+    </section>
+
+    <section id="review">
+      <h2>Review client</h2>
+      <p class="intro">Tanggapan pengguna layanan terkait instalasi jaringan internet fiber optik di sekolah.</p>
+      <div class="video-bingkai">
+        <video controls preload="metadata" poster="video/poster.jpg" playsinline>
+          <source src="video/review-client.mp4" type="video/mp4">
+          Peramban Anda tidak mendukung pemutar video.
+        </video>
+      </div>
+      <p class="video-ket">Video review client, durasi sekitar 2 menit 17 detik.</p>
+    </section>
+
+    <section id="hasil">
+      <h2>Hasil pengukuran</h2>
+      <p class="intro">Daya terima optik masuk rentang ideal GPON Class B+ (−15 sampai −25 dBm). Kecepatan diuji lewat Wi-Fi pada 24 November 2026.</p>
+      <div class="ukur">
+        <div class="angka" style="--aksen:var(--c1490);--isi:62%"><small>Daya terima K4Mart (1550 nm)</small><strong>−16,69 dBm</strong><span>Splice loss total 0,05 dB</span></div>
+        <div class="angka" style="--aksen:var(--c1310);--isi:42%"><small>Daya terima Lab (1310 nm)</small><strong>−18,93 dBm</strong><span>Splice loss total 0,04 dB</span></div>
+        <div class="angka" style="--aksen:var(--c1550);--isi:78%"><small>Unduh tertinggi, Lab 5 GHz</small><strong>67,39 Mbps</strong><span>Latency 11 ms, packet loss 0,26%</span></div>
+      </div>
+      <div class="tabel-bungkus">
+        <table>
+          <thead><tr><th>Titik uji</th><th>Unduh</th><th>Unggah</th><th>Latency</th><th>Jitter</th><th>Packet loss</th></tr></thead>
+          <tbody>
+            <tr><td>K4Mart (2,4 GHz)</td><td>6,88 Mbps</td><td>8,12 Mbps</td><td>27 ms</td><td>96 ms</td><td>6,76%</td></tr>
+            <tr><td>Lab Inggris (2,4 GHz)</td><td>12,84 Mbps</td><td>13,37 Mbps</td><td>29 ms</td><td>70 ms</td><td>0,15%</td></tr>
+            <tr><td>Lab Inggris (5 GHz)</td><td>67,39 Mbps</td><td>23,82 Mbps</td><td>11 ms</td><td>24 ms</td><td>0,26%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tim">
+      <h2>Tim pelaksana</h2>
+      <div class="tim">
+        <div><strong>Devaldo Ramad Shodikin</strong><small>NIS 25652/01622.0421</small></div>
+        <div><strong>Muhammad Akbar Faisal</strong><small>NIS 25640/01637.0421</small></div>
+        <div><strong>Muhammad Fathir Fayyadhullah</strong><small>NIS 25642/01639.0421</small></div>
+      </div>
+      <p class="intro">Pembimbing: Muhammad Iqbal, S.Pd. Kompetensi Keahlian Teknik Komputer dan Jaringan, semester ganjil 2026/2027.</p>
+    </section>
+  </main>
+
+  <footer>Laporan Project Based Learning · TKJ SMK Negeri 4 Malang · 2026</footer>
+
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto diperbesar">
+    <button class="tutup" aria-label="Tutup">✕</button>
+    <button class="sebelum" aria-label="Foto sebelumnya">‹</button>
+    <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+    <button class="sesudah" aria-label="Foto berikutnya">›</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
